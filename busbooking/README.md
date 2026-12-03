@@ -1,158 +1,285 @@
-# Bus Travel Booking Management System
+# 🚌 Bus Travel Booking Management System
 
-Spring Boot REST API + MySQL + Bootstrap 5 / Vanilla JavaScript frontend (college mini-project, Project 8).
+A full-stack **Bus Travel Booking Management System** developed using **Java, Spring Boot, MySQL, HTML5, CSS3, Bootstrap 5, and Vanilla JavaScript**.
 
-| Layer | Technology |
+The application provides REST APIs for managing bus ticket bookings, tracking passengers, managing travel routes, and generating booking reports. It also includes a responsive dashboard that communicates with the backend using JavaScript Fetch API.
+
+---
+
+## 🌐 Live Demo
+
+**Experience the deployed application here:**
+
+🔗 [Bus Travel Booking – Live Application](ADD_YOUR_DEPLOYED_URL_HERE)
+
+**Deployment Platform:** Render / Railway
+
+---
+
+## 🚀 Features
+
+- Create new bus ticket bookings.
+- View all passenger bookings.
+- Retrieve a booking using its ID.
+- Update existing booking details.
+- Cancel bookings with confirmation.
+- Search bookings by:
+  - Source and destination.
+  - Travel date.
+  - Passenger name.
+- Automatically calculate and display booking statistics.
+- Display total bookings and fare collected.
+- Track the number of buses booked.
+- Display passengers travelling today.
+- Validate booking details on both frontend and backend.
+- Prevent duplicate seat bookings for the same bus and travel date.
+- Store booking information in a MySQL database.
+- Responsive dashboard using Bootstrap 5.
+- Dynamic frontend-backend communication using Fetch API.
+- Handle invalid requests with appropriate error responses.
+
+---
+
+## 🛠️ Technologies Used
+
+### Backend
+- Java 17
+- Spring Boot 3.3.5
+- Spring Web
+- Spring Data JPA
+- Hibernate
+- Bean Validation
+- Maven
+
+### Frontend
+- HTML5
+- CSS3
+- Bootstrap 5
+- Vanilla JavaScript
+- Fetch API
+
+### Database
+- MySQL 8
+- MySQL Workbench
+
+### Development Tools
+- IntelliJ IDEA / Eclipse
+- Postman
+- Git
+- GitHub
+
+---
+
+## 🏗️ Project Architecture
+
+The application follows a **four-layer architecture** to maintain separation of concerns, modularity, and maintainability.
+
+```text
+          Client / Frontend
+                  |
+                  v
+          Controller Layer
+                  |
+                  v
+            Service Layer
+                  |
+                  v
+          Repository Layer
+                  |
+                  v
+             Entity Layer
+                  |
+                  v
+            MySQL Database
+```
+
+### Architecture Components
+
+| Layer | Responsibility |
 |---|---|
-| Frontend | HTML5, CSS3, Bootstrap 5, Vanilla JavaScript, Fetch API |
-| Backend | Java 17, Spring Boot 3.3.5, Spring Web, Spring Data JPA, Hibernate, Bean Validation |
-| Database | MySQL 8 (`bus_booking_db`, table `BusBookings`) |
+| Controller | Handles HTTP requests and REST API endpoints. |
+| Service | Implements business logic, validation, and booking operations. |
+| Repository | Performs database operations using Spring Data JPA. |
+| Entity | Represents booking data and maps it to the MySQL table. |
 
----
+### Project Structure
 
-## 1. Prerequisites
-
-- JDK 17 or newer
-- Maven 3.9+ (or an IDE with Maven support: IntelliJ IDEA, Eclipse/STS, VS Code with Java extensions)
-- MySQL 8 running on `localhost:3306`
-- Internet access the first time (Maven downloads dependencies; the page loads Bootstrap from a CDN)
-- Postman (for API testing)
-
-## 2. Run the project (step by step)
-
-**Step 1 - Database.** Make sure MySQL is running. Nothing else is required: the JDBC URL contains
-`createDatabaseIfNotExist=true`, so `bus_booking_db` and the `BusBookings` table are created on first start.
-If you prefer to create them manually (e.g. to show the schema), run:
-
-```bash
-mysql -u root -p < database/bus_booking_db.sql
-```
-
-**Step 2 - Credentials.** Open `src/main/resources/application.properties`. The defaults are user `root`, password `root`.
-Change them in the file, or set environment variables instead:
-
-```bash
-# Linux / macOS
-export DB_USERNAME=root
-export DB_PASSWORD=your_password
-# Windows PowerShell
-$env:DB_USERNAME="root"; $env:DB_PASSWORD="your_password"
-```
-
-**Step 3 - Start the application.**
-
-```bash
-cd bus-booking-system
-mvn spring-boot:run
-```
-
-(In an IDE: open the folder as a Maven project and run `BusBookingApplication`.)
-
-**Step 4 - Open the app.** Go to <http://localhost:8080>. On first start 8 sample bookings are inserted automatically.
-
-To start with an empty table, set `app.seed-sample-data=false` in `application.properties`.
-
-To build a runnable jar: `mvn clean package`, then `java -jar target/busbooking-1.0.0.jar`.
-
----
-
-## 3. Every file and its purpose
-
-```
+```text
 bus-booking-system/
-├── pom.xml
-├── README.md
-├── .gitignore
+│
 ├── database/
 │   └── bus_booking_db.sql
+│
 ├── postman/
 │   └── BusBooking.postman_collection.json
-└── src/main/
-    ├── java/com/example/busbooking/
-    │   ├── BusBookingApplication.java
-    │   ├── controller/BusBookingController.java
-    │   ├── service/BusBookingService.java
-    │   ├── service/BusBookingServiceImpl.java
-    │   ├── repository/BusRepository.java
-    │   ├── entity/BusBooking.java
-    │   ├── dto/BusBookingDTO.java
-    │   ├── exception/ResourceNotFoundException.java
-    │   ├── exception/InvalidBookingException.java
-    │   ├── exception/DuplicateSeatException.java
-    │   ├── exception/GlobalExceptionHandler.java
-    │   └── config/DataSeeder.java
-    └── resources/
-        ├── application.properties
-        └── static/
-            ├── index.html
-            ├── css/style.css
-            └── js/app.js
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/example/busbooking/
+│       │       ├── controller/
+│       │       │   └── BusBookingController.java
+│       │       ├── service/
+│       │       │   ├── BusBookingService.java
+│       │       │   └── BusBookingServiceImpl.java
+│       │       ├── repository/
+│       │       │   └── BusRepository.java
+│       │       ├── entity/
+│       │       │   └── BusBooking.java
+│       │       ├── dto/
+│       │       │   └── BusBookingDTO.java
+│       │       ├── exception/
+│       │       ├── config/
+│       │       └── BusBookingApplication.java
+│       │
+│       └── resources/
+│           ├── static/
+│           │   ├── css/
+│           │   │   └── style.css
+│           │   ├── js/
+│           │   │   └── app.js
+│           │   └── index.html
+│           │
+│           └── application.properties
+│
+├── screenshots/
+│   ├── 01-dashboard-search.png
+│   └── 02-bookings-table.png
+│
+├── .gitignore
+├── pom.xml
+└── README.md
 ```
-
-| File | Purpose |
-|---|---|
-| `pom.xml` | Maven build: Spring Web, Spring Data JPA, Validation, MySQL driver, test starter. |
-| `application.properties` | Server port, MySQL connection, Hibernate settings. Uses `PhysicalNamingStrategyStandardImpl` so columns are named exactly `BookingID`, `PassengerName`, ... as in the specification. |
-| `BusBookingApplication.java` | `main()` method; starts Spring Boot. |
-| **Layer 1 - Presentation** | |
-| `controller/BusBookingController.java` | REST endpoints under `/api/v1/bus-bookings`. Only handles HTTP: reads input, calls the service, returns 200/201/204. |
-| **Layer 2 - Business logic** | |
-| `service/BusBookingService.java` | Interface listing every operation. |
-| `service/BusBookingServiceImpl.java` | Implements the operations; validates all rules, checks duplicate seats, converts entity <-> DTO, runs report logic. |
-| **Layer 3 - Persistence** | |
-| `entity/BusBooking.java` | JPA entity mapped to table `BusBookings` (with a unique key on bus + date + seat). |
-| `dto/BusBookingDTO.java` | JSON shape exchanged with the frontend, carries the Bean Validation annotations. |
-| `repository/BusRepository.java` | `extends JpaRepository<BusBooking, Integer>` with the three required finders plus two `exists...` methods used for the duplicate-seat check. |
-| **Layer 4 - Database** | |
-| `database/bus_booking_db.sql` | Optional manual script: creates `bus_booking_db`, table `BusBookings` and sample rows. |
-| **Support classes** | |
-| `exception/*` | Custom exceptions (404 not found, 400 invalid booking, 400 duplicate seat) and `GlobalExceptionHandler`, which turns every error into a JSON body `{timestamp, status, error, message, errors}`. |
-| `config/DataSeeder.java` | Inserts 8 sample bookings at startup when the table is empty. Dates are relative to today so they are always valid. |
-| **Frontend** | |
-| `static/index.html` | Page structure: navbar, signboard dashboard with statistics, search/report panel, bookings table, add/edit modal, view modal, cancel confirmation, toast area. |
-| `static/css/style.css` | Theme and layout on top of Bootstrap 5. |
-| `static/js/app.js` | All `fetch()` calls, client-side validation, table rendering, statistics, report filters, modals and messages. |
-| `postman/BusBooking.postman_collection.json` | 15 ready-made Postman requests with automated checks. |
-
-### Table definition (matches the specification)
-
-| Column | Type |
-|---|---|
-| BookingID | INT PRIMARY KEY AUTO_INCREMENT |
-| PassengerName | VARCHAR(100) NOT NULL |
-| BusNumber | VARCHAR(20) NOT NULL |
-| Source | VARCHAR(50) NOT NULL |
-| Destination | VARCHAR(50) NOT NULL |
-| TravelDate | DATE NOT NULL |
-| SeatNumber | INT NOT NULL |
-| TicketFare | DECIMAL(10,2) NOT NULL |
 
 ---
 
-## 4. REST API
+## 🗄️ Database Configuration
 
-Base URL: `http://localhost:8080/api/v1/bus-bookings`
+**Database:** `bus_booking_db`
 
-> The endpoint table in the second PDF spells the path `/api/v1/busbookings`, while its explanation text and the project
-> prompt use `/api/v1/bus-bookings`. The controller accepts **both**; the frontend uses `bus-bookings`.
+**Table:** `BusBookings`
 
-| Operation | HTTP | Endpoint | Success | Errors |
-|---|---|---|---|---|
-| Add booking | POST | `/api/v1/bus-bookings` | 201 + body + `Location` header | 400 |
-| Display bookings | GET | `/api/v1/bus-bookings` | 200 | - |
-| Get booking by ID | GET | `/api/v1/bus-bookings/{id}` | 200 | 400 (bad id), 404 |
-| Update booking | PUT | `/api/v1/bus-bookings/{id}` | 200 | 400, 404 |
-| Cancel booking | DELETE | `/api/v1/bus-bookings/{id}` | 204 (empty body) | 404 |
-| Route report | GET | `/api/v1/bus-bookings/reports/route?source=Mysore&dest=Bangalore` | 200 | 400 |
-| Travel date report | GET | `/api/v1/bus-bookings/reports/date?travelDate=2026-12-10` | 200 | 400 |
-| Passenger report | GET | `/api/v1/bus-bookings/reports/passenger?passengerName=Rahul` | 200 | 400 |
+The application uses MySQL for persistent data storage and Spring Data JPA for database operations.
 
-Reports return a JSON array (possibly empty). The passenger report matches the full name, ignoring case (`Rahul` finds `rahul`,
-not `Rahul Verma`), exactly as `findByPassengerNameIgnoreCase` in the specification.
+### Database Setup
 
-### Example: add a booking
+Create the database in MySQL:
 
-`POST /api/v1/bus-bookings`
+```sql
+CREATE DATABASE bus_booking_db;
+```
+
+Select the database:
+
+```sql
+USE bus_booking_db;
+```
+
+Verify the generated table:
+
+```sql
+SHOW TABLES;
+
+DESCRIBE BusBookings;
+```
+
+### Table Structure
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| BookingID | INT | Primary Key, Auto Increment |
+| PassengerName | VARCHAR(100) | NOT NULL |
+| BusNumber | VARCHAR(20) | NOT NULL |
+| Source | VARCHAR(50) | NOT NULL |
+| Destination | VARCHAR(50) | NOT NULL |
+| TravelDate | DATE | NOT NULL |
+| SeatNumber | INT | NOT NULL |
+| TicketFare | DECIMAL(10,2) | NOT NULL |
+
+The primary key is automatically generated. A unique constraint prevents duplicate seat bookings for the same bus and travel date.
+
+---
+
+## ⚙️ Application Configuration
+
+Configure the database connection in:
+
+`src/main/resources/application.properties`
+
+Set the MySQL database credentials using your application configuration.
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/bus_booking_db?createDatabaseIfNotExist=true
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:root}
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+server.port=8080
+```
+
+**Important:**
+
+- Ensure that your MySQL server is running.
+- Configure the correct MySQL username and password.
+- Do not commit database passwords or sensitive credentials to GitHub.
+
+---
+
+## 💺 Booking Management
+
+The application manages passenger bookings with the following information:
+
+- Passenger name
+- Bus number
+- Source
+- Destination
+- Travel date
+- Seat number
+- Ticket fare
+
+### Booking Rules
+
+- Booking ID is automatically generated.
+- Travel date must be today or a future date.
+- Seat number must be between 1 and 50.
+- Source and destination must be different.
+- Ticket fare must be greater than zero.
+- The same seat cannot be booked twice on the same bus for the same travel date.
+- Different buses can use the same seat number.
+
+---
+
+## 🔗 REST API Documentation
+
+**Base URL (Local):**
+
+```text
+http://localhost:8080/api/v1/bus-bookings
+```
+
+### 1. Booking CRUD Operations
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/bus-bookings` | Retrieve all bookings |
+| GET | `/api/v1/bus-bookings/{id}` | Retrieve booking by ID |
+| POST | `/api/v1/bus-bookings` | Create a new booking |
+| PUT | `/api/v1/bus-bookings/{id}` | Update an existing booking |
+| DELETE | `/api/v1/bus-bookings/{id}` | Cancel a booking |
+
+### 2. Booking Report Operations
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/bus-bookings/reports/route?source=Mysore&dest=Bangalore` | Generate report by route |
+| GET | `/api/v1/bus-bookings/reports/date?travelDate=2026-12-10` | Generate report by travel date |
+| GET | `/api/v1/bus-bookings/reports/passenger?passengerName=Rahul` | Generate report by passenger |
+
+### 3. Sample JSON Request
+
+**POST – Create Booking**
 
 ```json
 {
@@ -166,7 +293,7 @@ not `Rahul Verma`), exactly as `findByPassengerNameIgnoreCase` in the specificat
 }
 ```
 
-Response `201 Created`:
+**Sample JSON Response**
 
 ```json
 {
@@ -181,117 +308,170 @@ Response `201 Created`:
 }
 ```
 
-Use a `travelDate` that is today or later; the rules reject past dates.
+---
 
-### Example: error response (duplicate seat) - `400 Bad Request`
+## ✅ Validation and Error Handling
 
-```json
-{
-  "timestamp": "2026-11-23T10:15:42.123",
-  "status": 400,
-  "error": "Bad Request",
-  "message": "Seat 14 on bus KA-09-9999 is already booked for 2026-12-10. Choose a different seat.",
-  "errors": { "seatNumber": "Seat 14 on bus KA-09-9999 is already booked for 2026-12-10. Choose a different seat." }
-}
-```
+The application implements validation on both frontend and backend to maintain data integrity.
 
-### Example: not found - `404 Not Found`
+### Frontend Validation
 
-```json
-{ "timestamp": "2026-11-23T10:16:01.456", "status": 404, "error": "Not Found", "message": "Booking with ID 999 was not found" }
-```
+- Passenger name is required.
+- Bus number is required.
+- Source and destination must be different.
+- Travel date cannot be in the past.
+- Seat number must be between 1 and 50.
+- Ticket fare must be greater than zero.
+
+### Backend Validation
+
+- Validates required booking fields.
+- Checks for duplicate seat bookings.
+- Validates travel dates and seat numbers.
+- Validates ticket fare.
+- Handles missing booking records.
+- Returns appropriate error responses.
+
+### HTTP Status Codes
+
+| Status Code | Description |
+|---|---|
+| 200 OK | Request completed successfully |
+| 201 Created | New booking created successfully |
+| 204 No Content | Booking deleted successfully |
+| 400 Bad Request | Invalid booking details |
+| 404 Not Found | Booking not found |
 
 ---
 
-## 5. Validation rules and where they are enforced
+## ▶️ How to Run the Project Locally
 
-| # | Rule | Frontend (`app.js`) | Backend |
-|---|---|---|---|
-| 1 | Passenger name not empty | `validateBooking()` | `@NotBlank` on DTO + `validate()` in service |
-| 2 | Bus number not empty | `validateBooking()` | `@NotBlank` + service |
-| 3 | Source and destination different | compared case-insensitively | service (`InvalidBookingException`) |
-| 4 | Seat number 1-50 | integer check, `min`/`max` on the input | `@Min(1) @Max(50)` + service |
-| 5 | Travel date today or future | `min` on the date input + check using local date | `@FutureOrPresent` + service |
-| 6 | Ticket fare > 0 | `> 0` and max 2 decimals | `@DecimalMin(inclusive=false)` + `@Digits` + service |
-| 7 | No duplicate seat for same bus + date | server message shown on the Seat field | service (`existsBy...` query) **and** unique key `uk_bus_date_seat` in MySQL |
+### Prerequisites
 
-Business rules: Booking ID is auto-generated (`IDENTITY`); different buses may reuse a seat number; bus numbers are stored upper-case
-and compared ignoring case; "cancel" physically deletes the row through `DELETE`.
+Install the following software:
 
----
+- Java JDK 17 or newer
+- Maven 3.9+
+- MySQL Server 8
+- IntelliJ IDEA or Eclipse
+- Git
+- Postman
 
-## 6. Test the APIs with Postman
-
-**Option A - import the ready-made collection (fastest)**
-
-1. Start the application.
-2. Postman -> **Import** -> select `postman/BusBooking.postman_collection.json`.
-3. Right-click the collection -> **Run collection** -> **Run**.
-4. All 15 requests should pass (green): add, duplicate seat, list, get by id, update, three reports, four validation failures,
-   a 404, delete (204) and a 404 after deletion. The collection creates its own test booking and deletes it at the end.
-
-**Option B - manual**
-
-1. New request -> `POST` -> `http://localhost:8080/api/v1/bus-bookings` -> Body -> raw -> JSON -> paste the example above -> **Send** (expect 201).
-2. `GET http://localhost:8080/api/v1/bus-bookings` (expect 200 and a JSON array).
-3. `GET http://localhost:8080/api/v1/bus-bookings/1`
-4. `PUT http://localhost:8080/api/v1/bus-bookings/1` with a modified JSON body.
-5. `DELETE http://localhost:8080/api/v1/bus-bookings/9` (expect 204, empty body).
-6. Reports: in the **Params** tab add `source` / `dest`, or `travelDate`, or `passengerName`.
-
-**Equivalent curl commands**
+### Step 1: Clone the Repository
 
 ```bash
-curl -i -X POST http://localhost:8080/api/v1/bus-bookings -H "Content-Type: application/json" \
-  -d '{"passengerName":"Rahul","busNumber":"KA-09-9999","source":"Mysore","destination":"Bangalore","travelDate":"2026-12-10","seatNumber":14,"ticketFare":250}'
-curl -s "http://localhost:8080/api/v1/bus-bookings/reports/route?source=Mysore&dest=Bangalore"
-curl -s "http://localhost:8080/api/v1/bus-bookings/reports/date?travelDate=2026-12-10"
-curl -s "http://localhost:8080/api/v1/bus-bookings/reports/passenger?passengerName=Rahul"
-curl -i -X DELETE http://localhost:8080/api/v1/bus-bookings/9
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
+### Step 2: Open the Project
+
+Open the cloned project in IntelliJ IDEA or Eclipse.
+
+Allow Maven to download and configure the required dependencies.
+
+### Step 3: Configure MySQL
+
+1. Start your MySQL server.
+2. Create the database `bus_booking_db`, or allow the application to create it automatically.
+3. Configure your MySQL username and password.
+4. Set the database environment variables if required.
+
+### Step 4: Run the Spring Boot Application
+
+Run the main application class:
+
+```text
+BusBookingApplication.java
+```
+
+Or execute:
+
+```bash
+mvn spring-boot:run
+```
+
+The backend starts at:
+
+```text
+http://localhost:8080
+```
+
+### Step 5: Open the Frontend
+
+Open the following URL in your browser:
+
+```text
+http://localhost:8080/
+```
+
+The Bus Travel Booking Management dashboard will be displayed.
+
 ---
 
-## 7. Using the website
+## 📸 Project Screenshots
 
-1. **Dashboard** - the green signboard shows total bookings, fare collected, buses booked and passengers travelling today (all computed from MySQL data).
-2. **Add booking** - opens the form. Invalid fields are highlighted with a message; server errors (e.g. duplicate seat) appear in a red alert and on the field. **Reset** clears the form (or restores the original values when editing).
-3. **Find bookings** - search by route (both fields), by travel date, or by passenger name. The matching rows replace the table content, a yellow bar names the active search, and **Show all bookings** returns to the full list.
-4. **Bookings table** - eye = view the ticket, pencil = edit, bin = cancel (asks for confirmation first). The table refreshes after every successful operation.
+### 1. Bus Booking Dashboard and Search
 
-### Screenshots to capture for submission
+The dashboard displays booking statistics, fare collection, and passenger search options.
 
-1. Dashboard with statistics and the bookings table.
-2. Add booking form, with and without validation errors.
-3. Duplicate-seat error message.
-4. Route, date and passenger search results.
-5. Edit and cancel confirmation dialogs.
-6. Postman: 201 on POST, 204 on DELETE, one report, one 400.
-7. MySQL Workbench / CLI: `SELECT * FROM BusBookings;`
-8. Console output showing `Started BusBookingApplication`.
+![Bus Booking Dashboard](screenshots/01-dashboard-search.png)
+
+### 2. Passenger Bookings Table
+
+Displays all passenger booking details, including booking ID, passenger name, bus number, source, destination, travel date, seat number, and ticket fare.
+
+![Bus Booking Table](screenshots/02-bookings-table.png)
 
 ---
 
-## 8. Troubleshooting
+## 🧪 API Testing
 
-| Problem | Fix |
+The REST APIs can be tested using Postman.
+
+The project includes a Postman collection containing 15 ready-made requests.
+
+Testing includes:
+
+- Create booking.
+- Retrieve all bookings.
+- Retrieve booking by ID.
+- Update booking.
+- Cancel booking.
+- Search by route.
+- Search by travel date.
+- Search by passenger.
+- Duplicate seat validation.
+- Invalid booking validation.
+- Booking not found responses.
+
+---
+
+## 👨‍💻 Developer
+
+**Vikasareddy kama**
+
+Computer Science and Engineering
+
+- GitHub: [Vikasareddykama-art]([https://github.com/vikasareddykama-art])
+- LinkedIn: [Vikasareddy kama]([https://www.linkedin.com/in/vikasareddy-kama/])
+
+---
+
+## 📌 Project Information
+
+| Category | Details |
 |---|---|
-| `Access denied for user 'root'` | Fix `DB_USERNAME` / `DB_PASSWORD` or `application.properties`. |
-| `Communications link failure` | MySQL is not running or not on port 3306. |
-| `Port 8080 was already in use` | Set `server.port=8081` (and open that port in the browser). |
-| Page is unstyled / icons missing | The browser needs internet access for the Bootstrap CDN files. |
-| Table shows "Cannot reach the server" | The Spring Boot app is not running; start it and click **Try again**. |
-| Sample data missing | Table was not empty, or `app.seed-sample-data=false`. |
-| `Unknown column` after changing the entity | Drop the table (or database) and restart so Hibernate recreates it. |
+| Project Name | Bus Travel Booking Management System |
+| Project Type | Full-Stack REST API Mini Project |
+| Backend | Java Spring Boot 3.3.5 |
+| Frontend | HTML5, CSS3, Bootstrap 5, JavaScript |
+| Database | MySQL 8 |
+| ORM | Hibernate / Spring Data JPA |
+| Architecture | Four-Layer Architecture |
+| API Style | RESTful APIs |
+| Build Tool | Maven |
+| Deployment | Add your deployment platform |
 
-## 9. Suggested Git commits
+---
 
-```
-git init
-git add pom.xml src/main/resources/application.properties database && git commit -m "Project setup, MySQL config and schema"
-git add src/main/java/com/example/busbooking/entity src/main/java/com/example/busbooking/dto src/main/java/com/example/busbooking/repository && git commit -m "Add entity, DTO and JPA repository"
-git add src/main/java/com/example/busbooking/service src/main/java/com/example/busbooking/exception && git commit -m "Add service layer, validation and exception handling"
-git add src/main/java/com/example/busbooking/controller src/main/java/com/example/busbooking/config src/main/java/com/example/busbooking/BusBookingApplication.java && git commit -m "Add REST controller and sample data"
-git add src/main/resources/static && git commit -m "Add Bootstrap frontend"
-git add postman README.md .gitignore && git commit -m "Add Postman collection and documentation"
-```
+⭐ If you find this project useful, feel free to explore the repository and the live application.
