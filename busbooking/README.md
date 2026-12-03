@@ -10,7 +10,7 @@ The application provides REST APIs for managing bus ticket bookings, tracking pa
 
 **Experience the deployed application here:**
 
-🔗 [Bus Travel Booking – Live Application](ADD_YOUR_DEPLOYED_URL_HERE)
+🔗 [Bus Travel Booking – Live Application](https://springboot-projects-production-2b543d46.up.railway.app/)
 
 **Deployment Platform:** Render / Railway
 
