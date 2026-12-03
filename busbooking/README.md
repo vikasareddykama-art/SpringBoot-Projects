@@ -414,13 +414,13 @@ The Bus Travel Booking Management dashboard will be displayed.
 
 The dashboard displays booking statistics, fare collection, and passenger search options.
 
-![Bus Booking Dashboard](screenshots/01-dashboard-search.png)
+![Bus Booking Dashboard](Screenshot/01-dashboard-search.png)
 
 ### 2. Passenger Bookings Table
 
 Displays all passenger booking details, including booking ID, passenger name, bus number, source, destination, travel date, seat number, and ticket fare.
 
-![Bus Booking Table](screenshots/02-bookings-table.png)
+![Bus Booking Table](Screenshots/Passenger-Bookings-Table.png)
 
 ---
 
