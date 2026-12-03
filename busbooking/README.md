@@ -420,7 +420,7 @@ The dashboard displays booking statistics, fare collection, and passenger search
 
 Displays all passenger booking details, including booking ID, passenger name, bus number, source, destination, travel date, seat number, and ticket fare.
 
-![Bus Booking Table](busbooking/Screenshot/Passenger-Bookings-Table.png)
+![Bus Booking Table](busbooking/Screenshot/02-Passenger-Bookings-Table.png)
 
 ---
 
